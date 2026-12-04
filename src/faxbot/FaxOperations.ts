@@ -15,6 +15,7 @@ import {
   getClanById,
   getClanByMonster,
   getClanDataById,
+  getClanMonsterType,
   setFaxMonster,
   updateClan,
 } from "./managers/clans.js";
@@ -439,6 +440,12 @@ export class FaxOperations {
       clanLastChecked: Math.round(Date.now() / 1000),
       clanFirstAdded: Math.round(Date.now() / 1000),
     };
+
+    const wantedMonster = getClanMonsterType(data);
+
+    if (wantedMonster != null && getMonsterById(wantedMonster) == null) {
+      await tryUpdateMonsters();
+    }
 
     if (
       getClanById(config.DEFAULT_CLAN) != null &&
