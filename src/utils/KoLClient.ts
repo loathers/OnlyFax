@@ -89,7 +89,19 @@ export class KoLClient {
 
       this._lastFetchedMessages = newChatMessagesResponse[`last`];
 
-      return newChatMessagesResponse[`msgs`] as KOLMessage[];
+      const messages = newChatMessagesResponse[`msgs`] as KOLMessage[];
+
+      for (const message of messages) {
+        for (const user of [message.who, message.for]) {
+          const plainName = user?.name?.match(/data-pname="([^"]+)"/);
+
+          if (plainName != null) {
+            user.name = plainName[1];
+          }
+        }
+      }
+
+      return messages;
     } catch (e) {
       addLog(
         `Errored when trying to pull messages for ` + this.getUsername(),
@@ -424,7 +436,9 @@ export class KoLClient {
       /<b><a class=nounder href="showclan\.php\?whichclan=(\d+)">(.*?)<\/a><\/b>(?:<br>Title: <b>([^>]*)<\/b><\/td>)?/,
     );
 
-    const userMatch = myClanResponse.match(/<b>([^>]*?)<\/b> \(#(\d+)\)<br>/);
+    const userMatch = myClanResponse.match(
+      />([^<>]+)(?:<\/[^>]+>)*<\/b> \(#(\d+)\)<br>/,
+    );
 
     if (userMatch == null) {
       return undefined;
