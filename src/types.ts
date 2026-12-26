@@ -139,7 +139,6 @@ export interface BotState {
 }
 
 export type UserInfo = {
-  name: string;
   id: number;
   clan?: UserClan;
 };

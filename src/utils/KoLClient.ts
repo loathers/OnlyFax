@@ -436,17 +436,14 @@ export class KoLClient {
       /<b><a class=nounder href="showclan\.php\?whichclan=(\d+)">(.*?)<\/a><\/b>(?:<br>Title: <b>([^>]*)<\/b><\/td>)?/,
     );
 
-    const userMatch = myClanResponse.match(
-      />([^<>]+)(?:<\/[^>]+>)*<\/b> \(#(\d+)\)<br>/,
-    );
+    const userMatch = myClanResponse.match(/<\/b> \(#(\d+)\)<br>/);
 
     if (userMatch == null) {
       return undefined;
     }
 
     const user: UserInfo = {
-      name: userMatch[1],
-      id: parseInt(userMatch[2]),
+      id: parseInt(userMatch[1]),
     };
 
     if (clanMatch != null) {
